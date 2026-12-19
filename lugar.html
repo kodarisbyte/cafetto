@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conheça o lugar · Cafetto Company</title>
+<meta name="description" content="Veja a Cafetto por dentro: o balcão, o salão com o mural azul e o mezanino, no Royal Park, em São José dos Campos.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14171D">
+<link rel="icon" type="image/png" href="assets/marca/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@400;600&family=Nunito:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/lugar.css">
+<link rel="preload" as="image" href="assets/lugar/salao-noite.webp">
+<script>/* antes de pintar: se veio pela transição do latte, a tela começa coberta */document.documentElement.classList.add('js');try{if(sessionStorage.getItem('cafetto-latte')){sessionStorage.removeItem('cafetto-latte');document.documentElement.classList.add('latte-chegando');}}catch(e){}</script>
+</head>
+<body class="pagina-lugar">
+
+<a class="pular" href="#lugar">Pular para o conteúdo</a>
+
+<header class="topo solido fixo-solido" id="topo">
+  <div class="topo-in">
+    <a class="topo-marca" href="index.html#inicio" aria-label="Cafetto Company, início">
+      <img src="assets/marca/logo-negativo.webp" alt="Cafetto Company" width="607" height="209">
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="index.html#sobre">Sobre</a>
+      <a href="cardapio.html">Cardápio</a>
+      <a href="lugar.html" aria-current="page">Conheça o lugar</a>
+      <a href="index.html#torrefacao">Torrefação</a>
+      <a href="index.html#assinaturas">Assinaturas</a>
+      <a href="index.html#visite">Visite</a>
+    </nav>
+    <a class="botao botao-cta topo-cta" href="https://wa.me/5512996057161" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="menu-botao" id="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="lugar">
+  <!-- O SALÃO APAGADO: a cordinha acende a luz (js/lugar.js) -->
+  <section class="noite" id="noite" aria-labelledby="noite-titulo">
+    <div class="noite-texto">
+      <h1 id="noite-titulo">Pode entrar e acender a luz.</h1>
+      <p>A mesa redonda está esperando você.</p>
+    </div>
+    <div class="sala" role="img" aria-label="Salão da Cafetto: balcão com vitrine de bolos, mesa redonda, poltronas azuis e o mural na parede">
+      <img src="assets/lugar/salao-noite.webp" alt="" width="2000" height="1492">
+      <img class="luz z1" src="assets/lugar/salao.webp" alt="" width="2000" height="1492">
+      <img class="luz z2" src="assets/lugar/salao.webp" alt="" width="2000" height="1492">
+      <img class="luz z3" src="assets/lugar/salao.webp" alt="" width="2000" height="1492">
+    </div>
+    <button type="button" class="botao botao-cta cordao" id="cordao">Acender as luzes</button>
+  </section>
+
+  <!-- TRÊS CANTOS -->
+  <section class="cantos" aria-labelledby="cantos-titulo">
+    <div class="caixa">
+      <h2 id="cantos-titulo">Cada canto tem a sua lâmpada.</h2>
+      <div class="cantos-grade">
+        <figure class="canto"><div class="sala"><img src="assets/lugar/balcao.webp" alt="Vitrine de bolos, máquina de café azul e a escada para o mezanino" width="864" height="1136" loading="lazy"></div><figcaption>O balcão, com os bolos na vitrine</figcaption></figure>
+        <figure class="canto"><div class="sala"><img src="assets/lugar/luminarias.webp" alt="Mesas sob luminárias de lâmpada aparente, ao lado de uma sala de vidro com sacos de café" width="864" height="1140" loading="lazy"></div><figcaption>As mesas ao lado da sala do café</figcaption></figure>
+        <figure class="canto"><div class="sala"><img src="assets/lugar/mezanino.webp" alt="Piso de madeira, mesa redonda e um sofá comprido sob o desenho da cidade" width="864" height="1141" loading="lazy"></div><figcaption>O mezanino, embaixo do mural de Sanja</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAQUI PARA O CARDÁPIO: mesmo gingerbread e mesma transição do latte da página principal -->
+  <section class="pedido" aria-labelledby="pedido-titulo">
+    <div class="caixa pedido-grade">
+      <div class="pedido-texto"><h2 id="pedido-titulo">Luz acesa.<br>O que vai querer?</h2><a class="botao botao-cta" href="cardapio.html" data-latte>Abrir o cardápio</a></div>
+      <a class="ginger-cena" id="ginger-cena" href="cardapio.html" data-latte tabindex="-1" aria-hidden="true"></a>
+    </div>
+  </section>
+</main>
+
+<!-- RODAPÉ: onda de café no topo, convite (Como chegar / WhatsApp) e 4 colunas -->
+<footer class="rodape">
+  <svg class="rodape-onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52 C 120 20 240 20 360 44 S 600 86 720 60 S 960 8 1080 30 S 1320 78 1440 46 L1440 90 L0 90 Z"/></svg>
+  <div class="rodape-corpo">
+    <div class="caixa rodape-convite">
+      <div>
+        <p class="manuscrito">Sua pausa sem pressa</p>
+        <p class="rodape-titulo">Venha conhecer a Cafetto.</p>
+      </div>
+      <div class="rodape-botoes">
+        <a class="botao botao-cta" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Carlos%20Maria%20Auricchio%2C%2045%20-%20Royal%20Park%2C%20S%C3%A3o%20Jos%C3%A9%20dos%20Campos%20-%20SP" target="_blank" rel="noopener">Como chegar</a>
+        <a class="botao rodape-linha" href="https://wa.me/5512996057161" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="caixa rodape-grade">
+      <div class="rodape-marca">
+        <img src="assets/marca/logo-negativo.webp" alt="Cafetto Company" width="607" height="209" loading="lazy">
+        <p class="manuscrito">Cuidado! Caminho sem volta!</p>
+        <div class="rodape-selos">
+          <img src="assets/marca/selo-gluten-free.webp" alt="Gluten Free" width="190" height="190" loading="lazy">
+          <img src="assets/marca/selo-milk-free.webp" alt="Milk Free" width="189" height="191" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <h2>Visite</h2>
+        <p>R. Carlos Maria Auricchio, 45, Royal Park<br>São José dos Campos, SP</p>
+        <ul class="rodape-horas">
+          <li><span>Terça a sábado</span><span>08h às 20h</span></li>
+          <li><span>Domingo</span><span>08h às 13h</span></li>
+          <li><span>Segunda</span><span>Fechado</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Fale com a gente</h2>
+        <ul class="rodape-lista">
+          <li><a href="https://wa.me/5512996057161" target="_blank" rel="noopener">WhatsApp (12) 99605-7161</a></li>
+          <li><a href="tel:+5512991166414">Telefone (12) 99116-6414</a></li>
+          <li><a href="https://www.instagram.com/cafetto.coffee/" target="_blank" rel="noopener">@cafetto.coffee</a></li>
+          <li><a href="https://www.instagram.com/cafetto.roastery/" target="_blank" rel="noopener">@cafetto.roastery</a></li>
+          <li><a href="mailto:administrador@cafettoroastery.com.br">administrador@cafettoroastery.com.br</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Navegue</h2>
+        <ul class="rodape-lista">
+          <li><a href="index.html#sobre">Sobre</a></li>
+          <li><a href="cardapio.html">Cardápio</a></li>
+          <li><a href="lugar.html">Conheça o lugar</a></li>
+          <li><a href="index.html#torrefacao">Torrefação</a></li>
+          <li><a href="index.html#assinaturas">Assinaturas</a></li>
+          <li><a href="index.html#visite">Visite</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="caixa rodape-fim">#1ª cafeteria sem glúten e sem leite de SJC · © 2026 Cafetto Company</p>
+  </div>
+</footer>
+
+<script src="js/lugar.js"></script>
+<script src="js/gingerbread.js"></script>
+<script src="js/site.js"></script>
+<script src="js/latte.js"></script>
+</body>
+</html>

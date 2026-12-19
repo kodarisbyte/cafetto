@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cardápio · Cafetto Company</title>
+<meta name="description" content="Cardápio do salão da Cafetto Company: cafés especiais, reforçados, confeitaria, bebidas e encomendas. Tudo sem glúten e sem leite animal.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F0E8">
+<link rel="icon" type="image/png" href="assets/marca/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@400;600&family=Nunito:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>/* antes de pintar: se veio pela transição do latte, a tela começa coberta */document.documentElement.classList.add('js');try{if(sessionStorage.getItem('cafetto-latte')){sessionStorage.removeItem('cafetto-latte');document.documentElement.classList.add('latte-chegando');}}catch(e){}</script>
+</head>
+<body class="pagina-cardapio">
+
+<a class="pular" href="#cardapio">Pular para o cardápio</a>
+
+<header class="topo solido fixo-solido" id="topo">
+  <div class="topo-in">
+    <a class="topo-marca" href="index.html#inicio" aria-label="Cafetto Company, início">
+      <img src="assets/marca/logo.webp" alt="Cafetto Company" width="607" height="209">
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="index.html#sobre">Sobre</a>
+      <a href="cardapio.html" aria-current="page">Cardápio</a>
+      <a href="lugar.html">Conheça o lugar</a>
+      <a href="index.html#torrefacao">Torrefação</a>
+      <a href="index.html#assinaturas">Assinaturas</a>
+      <a href="index.html#visite">Visite</a>
+    </nav>
+    <a class="botao botao-cta topo-cta" href="https://wa.me/5512996057161" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="menu-botao" id="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="fundo" id="fundo" aria-hidden="true"></div>
+
+<!-- CARDÁPIO EM RODA: js/roda.js + js/cardapio.js (dados: js/cardapio-dados.js, gerado do Goomer por ferramentas/cardapio.js) -->
+<main class="menu-roda" id="cardapio">
+  <div class="caixa">
+    <h1>Cardápio do salão</h1>
+    <p class="menu-roda-sub">Tudo sem glúten e sem leite animal.</p>
+  </div>
+  <div class="roda-topo" id="roda-topo"></div>
+  <div id="palco"></div>
+</main>
+
+<!-- RODAPÉ: onda de café no topo, convite (Como chegar / WhatsApp) e 4 colunas -->
+<footer class="rodape">
+  <svg class="rodape-onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52 C 120 20 240 20 360 44 S 600 86 720 60 S 960 8 1080 30 S 1320 78 1440 46 L1440 90 L0 90 Z"/></svg>
+  <div class="rodape-corpo">
+    <div class="caixa rodape-convite">
+      <div>
+        <p class="manuscrito">Sua pausa sem pressa</p>
+        <p class="rodape-titulo">Venha conhecer a Cafetto.</p>
+      </div>
+      <div class="rodape-botoes">
+        <a class="botao botao-cta" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Carlos%20Maria%20Auricchio%2C%2045%20-%20Royal%20Park%2C%20S%C3%A3o%20Jos%C3%A9%20dos%20Campos%20-%20SP" target="_blank" rel="noopener">Como chegar</a>
+        <a class="botao rodape-linha" href="https://wa.me/5512996057161" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="caixa rodape-grade">
+      <div class="rodape-marca">
+        <img src="assets/marca/logo-negativo.webp" alt="Cafetto Company" width="607" height="209" loading="lazy">
+        <p class="manuscrito">Cuidado! Caminho sem volta!</p>
+        <div class="rodape-selos">
+          <img src="assets/marca/selo-gluten-free.webp" alt="Gluten Free" width="190" height="190" loading="lazy">
+          <img src="assets/marca/selo-milk-free.webp" alt="Milk Free" width="189" height="191" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <h2>Visite</h2>
+        <p>R. Carlos Maria Auricchio, 45, Royal Park<br>São José dos Campos, SP</p>
+        <ul class="rodape-horas">
+          <li><span>Terça a sábado</span><span>08h às 20h</span></li>
+          <li><span>Domingo</span><span>08h às 13h</span></li>
+          <li><span>Segunda</span><span>Fechado</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Fale com a gente</h2>
+        <ul class="rodape-lista">
+          <li><a href="https://wa.me/5512996057161" target="_blank" rel="noopener">WhatsApp (12) 99605-7161</a></li>
+          <li><a href="tel:+5512991166414">Telefone (12) 99116-6414</a></li>
+          <li><a href="https://www.instagram.com/cafetto.coffee/" target="_blank" rel="noopener">@cafetto.coffee</a></li>
+          <li><a href="https://www.instagram.com/cafetto.roastery/" target="_blank" rel="noopener">@cafetto.roastery</a></li>
+          <li><a href="mailto:administrador@cafettoroastery.com.br">administrador@cafettoroastery.com.br</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Navegue</h2>
+        <ul class="rodape-lista">
+          <li><a href="index.html#sobre">Sobre</a></li>
+          <li><a href="cardapio.html">Cardápio</a></li>
+          <li><a href="lugar.html">Conheça o lugar</a></li>
+          <li><a href="index.html#torrefacao">Torrefação</a></li>
+          <li><a href="index.html#assinaturas">Assinaturas</a></li>
+          <li><a href="index.html#visite">Visite</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="caixa rodape-fim">#1ª cafeteria sem glúten e sem leite de SJC · © 2026 Cafetto Company</p>
+  </div>
+</footer>
+
+<dialog class="painel prato-dialogo" id="prato-dialogo" aria-label="Detalhes do item">
+  <button type="button" class="fechar" data-fechar aria-label="Fechar">×</button>
+  <div class="prato-det"></div>
+</dialog>
+
+<script src="js/cardapio-dados.js"></script>
+<script src="js/roda.js"></script>
+<script src="js/cardapio-fundo.js"></script>
+<script src="js/cardapio.js"></script>
+<script src="js/site.js"></script>
+<script src="js/latte.js"></script>
+</body>
+</html>

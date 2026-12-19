@@ -1,0 +1,89 @@
+/* Hallmark · v2.0.0 · genre: editorial · theme: Cafetto identity (by request: cobalto e preto) · job: visit, then the menu · posture: committed, the shop's blue wall and black iron are the surfaces · surface: tinted
+ * Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V5 · weakest: E, phone photos; the big one was upscaled and the other three are shown at half their size
+ * Hallmark · answered F15 · the photo trio and the closing pair have different jobs, so each keeps its own gap
+ * Hallmark · answered F19 · Nunito 900 heads and DM Sans text come from the identity deck; 600 and 700 belong to the shared footer and buttons
+ * nav: the site's own, in black · footer: the site's own · signature: the cord that lights the room · imagery: photographs of the shop, supplied by the user */
+/* Cafetto Company · página "Conheça o lugar" (lugar.html). Alternativa 3, "Luzes", escolhida em 18/12/2026
+   (prévia interna). Usa as variáveis e os componentes de css/site.css. */
+:root {
+  --parede: #1c438c;                       /* azul da parede da loja */
+  --ferro: #14171d; --noite: #0d1016;      /* preto da estrutura e do salão apagado */
+  --luz: #ffe2b8;
+  --veu-noite: #33426f;                    /* multiplicado sobre a foto = luz apagada */
+  --creme-78: rgba(245, 240, 232, .78);
+  --contorno-foto: rgba(255, 255, 255, .1);
+  --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s-secao: clamp(88px, 10vw, 136px);
+  --sai: cubic-bezier(.2, .7, .2, 1);
+}
+html, body { overflow-x: clip; }
+.pagina-lugar { --cor-foco: var(--luz); background: var(--noite); color: var(--creme); }
+.pagina-lugar h1, .pagina-lugar main h2 { color: var(--creme); font-weight: 900; text-wrap: balance; }
+.pagina-lugar h1 { font-size: clamp(2.5rem, 5vw, 4.6rem); line-height: 1.04; letter-spacing: -.025em; }
+.pagina-lugar main h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.06; letter-spacing: -.02em; }
+.pagina-lugar main p { color: var(--creme-78); font-size: 1.15rem; }
+.pagina-lugar .botao:active { transform: translateY(1px); }
+.pagina-lugar :focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 3px; }
+
+/* topo e rodapé do site, sobre fundo escuro */
+.pagina-lugar .topo.solido, .menu-aberto .pagina-lugar .topo { background: var(--ferro); box-shadow: 0 1px 0 var(--branco-10); }
+.pagina-lugar .menu a { color: var(--creme); }
+.pagina-lugar .menu a[aria-current]::after { transform: scaleX(1); }
+.pagina-lugar .menu-botao span { background: var(--creme); }
+.pagina-lugar .rodape { margin-top: 0; background: var(--parede); }
+@media (max-width: 1020px) { .pagina-lugar .menu { background: var(--ferro); } .pagina-lugar .menu a { border-color: var(--branco-10); } }
+
+/* ---------- o salão apagado ---------- */
+.noite { position: relative; display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); height: 100svh; min-height: 600px; overflow: clip; }
+.sala { position: relative; overflow: hidden; background: var(--noite); }
+.sala img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.noite .sala { grid-column: 2; grid-row: 1; }
+/* a luz chega por partes: balcão, parede do mural e o resto */
+.luz { transition: opacity .9s var(--sai); }
+.js .luz { opacity: 0; }
+.js .acesa .luz { opacity: 1; }
+.z1 { -webkit-mask: radial-gradient(60% 55% at 16% 52%, var(--mascara) 30%, transparent); mask: radial-gradient(60% 55% at 16% 52%, var(--mascara) 30%, transparent); }
+.z2 { -webkit-mask: radial-gradient(60% 60% at 66% 30%, var(--mascara) 30%, transparent); mask: radial-gradient(60% 60% at 66% 30%, var(--mascara) 30%, transparent); }
+.js .acesa .z2 { transition-delay: .35s; }
+.js .acesa .z3 { transition-delay: .75s; transition-duration: 1.2s; }
+.noite-texto { grid-column: 1; grid-row: 1; align-self: center; justify-self: end; width: min(100% - 40px, 480px); padding: var(--topo-h) var(--s4) 0 0; }
+.noite-texto p { margin: var(--s3) 0 0; }
+/* cordinha: o botão tem tamanho de botão; o fio é só desenho e gira junto, preso no teto */
+.pagina-lugar .cordao { position: absolute; z-index: 3; left: calc(40% + 50px); bottom: 108px; width: 200px; min-height: 54px; border: 0; cursor: pointer; white-space: nowrap; transform-origin: 50% calc(162px - 100svh); transition: transform .35s var(--sai), background-color .2s; }
+.cordao::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 3px; height: 100svh; margin-left: -1.5px; background: var(--luz); box-shadow: 0 0 0 1px var(--preto-25); pointer-events: none; }
+.pagina-lugar .cordao:hover { transform: rotate(-1deg); }
+.pagina-lugar .cordao.puxado { transform: translateY(22px); transition-duration: .12s; }
+html:not(.js) .cordao { display: none; }
+
+/* ---------- três cantos, cada um acende ao aparecer ---------- */
+.cantos { padding: var(--s-secao) 0 calc(var(--s-secao) + 60px); }
+.cantos h2 { max-width: 16ch; }
+.cantos-grade { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s3); align-items: end; margin-top: var(--s5); }
+.canto { margin: 0; }
+.canto .sala { aspect-ratio: 3 / 4; isolation: isolate; }
+.canto .sala::before { content: ''; position: absolute; z-index: 1; inset: 0; background: var(--veu-noite); mix-blend-mode: multiply; opacity: 0; transition: opacity .9s var(--sai); }
+.js .canto:not(.acesa) .sala::before { opacity: 1; }
+.canto .sala::after { content: ''; position: absolute; z-index: 2; inset: 0; box-shadow: inset 0 0 0 1px var(--contorno-foto); }
+.canto:nth-child(2) { transform: translateY(60px); }
+.canto figcaption { margin-top: var(--s2); color: var(--creme); font-size: 1.02rem; line-height: 1.45; text-wrap: pretty; }
+
+/* ---------- o gingerbread leva ao cardápio ---------- */
+.pedido { background: var(--parede); padding: var(--s-secao) 0; overflow: clip; }
+.pedido-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: center; }
+.pedido-texto { position: relative; z-index: 2; }
+.pedido-texto h2 { margin-bottom: var(--s4); }
+@media (min-width: 761px) { .pedido-grade .ginger-cena { width: 88%; margin-left: auto; } }
+
+@media (max-width: 760px) {
+  .noite { grid-template-columns: minmax(0, 1fr); grid-template-rows: 52svh 1fr; }
+  .noite .sala { grid-column: 1; grid-row: 1; }
+  .noite-texto { grid-row: 2; justify-self: center; align-self: start; padding: 56px 0 0; width: calc(100% - 40px); }
+  .pagina-lugar .cordao { left: 50%; top: calc(52svh - 27px); bottom: auto; margin-left: -100px; transform-origin: 50% calc(27px - 52svh); }
+  .cantos-grade { grid-template-columns: minmax(0, 1fr); gap: var(--s4); margin-top: var(--s4); }
+  .canto:nth-child(2) { transform: none; }
+  .canto .sala { aspect-ratio: 1; }
+  .pedido-grade { grid-template-columns: minmax(0, 1fr); gap: var(--s4); text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pagina-lugar .cordao:hover, .pagina-lugar .cordao.puxado { transform: none; }
+  .js .acesa .luz, .canto .sala::before { transition-delay: 0s; }
+}

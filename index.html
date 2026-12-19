@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cafetto Company · Cafeteria 100% sem glúten e sem leite em São José dos Campos</title>
+<meta name="description" content="A 1ª cafeteria 100% sem glúten e sem leite de São José dos Campos. Torrefação premiada, mais de 30 cafés torrados sob demanda e confeitaria inclusiva no Royal Park.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F0E8">
+<link rel="icon" type="image/png" href="assets/marca/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@400;600&family=Nunito:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>/* antes de pintar: some o topo durante a abertura do hero */document.documentElement.classList.add('js');if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('abrindo');</script>
+</head>
+<body>
+
+<a class="pular" href="#sobre">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <a class="topo-marca" href="#inicio" aria-label="Cafetto Company, início">
+      <img src="assets/marca/logo.webp" alt="Cafetto Company" width="607" height="209">
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#espaco">Conheça o lugar</a>
+      <a href="#torrefacao">Torrefação</a>
+      <a href="#assinaturas">Assinaturas</a>
+      <a href="#visite">Visite</a>
+    </nav>
+    <button type="button" class="sacola-botao" id="sacola-botao" aria-label="Abrir sacola, 0 itens" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="sacola-n" id="sacola-n">0</span></button>
+    <a class="botao botao-cta topo-cta" href="https://wa.me/5512996057161" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="menu-botao" id="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: animação em canvas (js/hero.js + js/dados.js) -->
+  <section class="hero" id="inicio" aria-label="Cafetto Company">
+    <canvas id="cena" role="img" aria-label="Xícara Cafetto Company com café e leite, cercada por grãos de café"></canvas>
+    <div class="hero-texto">
+      <!-- frase com marca-texto: entra palavra por palavra no fim da abertura e o pincel se pinta -->
+      <p class="hero-frase"><span class="l1">A 1ª cafeteria</span> <strong class="l2"><span><b>100%</b> sem glúten</span> <span>e sem leite</span><svg class="pincel" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 24 C 90 12, 200 30, 300 18 S 500 14, 594 22" pathLength="1"/></svg></strong> <span class="l3">de São José dos Campos</span></p>
+      <a class="hero-descer" href="#sobre" aria-label="Rolar para conhecer"><span></span></a>
+    </div>
+  </section>
+
+  <!-- ESSÊNCIA -->
+  <!-- class="mural": desenhos da parede azul da loja, em vetor (assets/mural) -->
+  <section class="secao sobre" id="sobre">
+    <img class="mural folha mural-sobre" src="assets/mural/folha.svg" alt="" width="542" height="306" loading="lazy">
+    <div class="caixa sobre-grade">
+      <div class="sobre-texto revela">
+        <h2>Segurança rigorosa com sabor de café especial.</h2>
+        <p class="grande">Torrefação premiada e confeitaria inclusiva onde segurança alimentar rigorosa encontra sabor de café especial.</p>
+        <p>Uma empresa liderada por mulheres que nasceu para unir zero risco de contaminação cruzada à alta cultura de cafés especiais. Em vez de atender apenas quem tem restrições, virou ponto de encontro para famílias e amantes de café.</p>
+        <p class="manuscrito">“POV: comida sem glúten e sem leite é sem graça… A Cafetto prova o contrário.”</p>
+      </div>
+      <!-- selos: adesivos sobrepostos que entram rolando na 1ª vez que aparecem (js/selos.js) -->
+      <div class="selos" aria-label="Selos de segurança alimentar">
+        <figure class="selo">
+          <img src="assets/marca/selo-gluten-free.webp" alt="Selo Gluten Free" width="190" height="190" loading="lazy">
+          <figcaption>100% sem glúten</figcaption>
+        </figure>
+        <figure class="selo">
+          <img src="assets/marca/selo-milk-free.webp" alt="Selo Milk Free" width="189" height="191" loading="lazy">
+          <figcaption>Sem leite animal</figcaption>
+        </figure>
+        <p class="selos-legenda" aria-hidden="true">100% sem glúten e sem leite animal</p>
+      </div>
+    </div>
+
+    <ul class="caixa numeros" aria-label="Reconhecimentos">
+      <li class="revela">
+        <strong>4,6<small>/5</small></strong>
+        <span>no Google Maps</span>
+        <em>435 avaliações no Royal Park</em>
+      </li>
+      <li class="revela">
+        <strong>18ª</strong>
+        <span>melhor cafeteria do Brasil em 2026</span>
+        <em>The Best Coffee Shops Brazil</em>
+      </li>
+      <li class="revela">
+        <strong>3ª</strong>
+        <span>no Prêmio Torrefação 2024</span>
+        <em>Torrefação premiada</em>
+      </li>
+      <li class="revela">
+        <strong>+30</strong>
+        <span>cafés torrados sob demanda</span>
+        <em>Lotes frescos aos domingos e segundas</em>
+      </li>
+    </ul>
+  </section>
+
+  <!-- COZINHA -->
+  <section class="secao cozinha" id="cozinha">
+    <div class="caixa cozinha-grade">
+      <figure class="cozinha-foto revela">
+        <img src="assets/produtos/espresso-e-croissant.webp" alt="Café espresso em copo de vidro ao lado de um croissant" width="1100" height="1100" loading="lazy">
+        <ul class="cozinha-notas" aria-hidden="true"><li>100% sem glúten</li><li>Sem leite animal</li><li>Opções veganas</li><li>Vegetarianas</li><li>Orgânicas</li><li>Sem ovo nas receitas que levariam</li></ul>
+      </figure>
+      <div class="cozinha-texto">
+        <img class="mural mural-cozinha" src="assets/mural/confeitaria.svg" alt="" width="1060" height="1218" loading="lazy">
+        <div class="revela">
+          <h2>Sem glúten, sem leite e sem cara de comida restritiva.</h2>
+          <ul class="checks" aria-label="Características da cozinha"><li><strong>100% sem glúten</strong></li><li><strong>Sem leite animal</strong></li><li>Opções veganas</li><li>Vegetarianas</li><li>Orgânicas</li><li>Sem ovo nas receitas que levariam</li></ul>
+        </div>
+        <aside class="aviso revela">
+          <h3>Por que não entra comida de fora?</h3>
+          <p>É a nossa regra para manter zero risco de contaminação cruzada. Assim, quem é celíaco ou intolerante come com tranquilidade de verdade.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVITE DO CARDÁPIO: gingerbread em camadas (js/gingerbread.js); o clique abre cardapio.html com o latte (js/latte.js) -->
+  <section class="secao convite" id="cardapio">
+    <div class="caixa convite-grade">
+      <div class="convite-texto revela">
+        <p class="manuscrito">Especial de Natal: gingerbread da casa</p>
+        <h2>Acesse nosso cardápio</h2>
+        <p>Cafés especiais, reforçados, confeitaria, bebidas e encomendas. Tudo sem glúten e sem leite animal.</p>
+        <a class="botao botao-cta" href="cardapio.html" data-latte>Acessar o cardápio</a>
+      </div>
+      <a class="ginger-cena" id="ginger-cena" href="cardapio.html" data-latte aria-label="Acessar o cardápio"></a>
+    </div>
+  </section>
+
+  <!-- TORREFAÇÃO -->
+  <section class="secao torra" id="torrefacao">
+    <img class="mural mural-torra" src="assets/mural/colheita.svg" alt="" width="1420" height="1330" loading="lazy">
+    <div class="caixa">
+      <div class="torra-topo revela">
+        <h2 class="torra-titulo">Torra fresca?<br><span>Com certeza!</span></h2>
+        <p class="torra-sub">Micro-lotes da nossa torrefação: mais de 30 cafés especiais de produtores brasileiros. Aqui seu pedido é torrado sob demanda: torramos sempre aos domingos e segundas-feiras.</p>
+      </div>
+      <figure class="torra-foto revela">
+        <img src="assets/produtos/caixas-e-copo.webp" alt="Caixas de café Cafetto nas versões carvão e creme, copo para viagem e xícara de espresso" width="1600" height="900" loading="lazy">
+      </figure>
+      <div class="torra-vitrine revela">
+        <ul class="prateleira" aria-label="Micro-lotes">
+          <li class="embalagem">
+            <h3>Beija-Flor</h3>
+            <div class="embalagem-lado">
+              <div class="embalagem-frente"><p class="embalagem-notas">Mirtilo, doce de figo, baunilha</p><img class="embalagem-marca" src="assets/marca/logo-negativo.webp" alt="" width="300" height="90" loading="lazy"></div>
+              <div class="embalagem-verso"><p>Jozimar Protázio</p><p>Sítio Vista Linda, Pedra Menina (MG), Caparaó</p><p>Catuaí Vermelho, 1.300 m, natural</p></div>
+            </div>
+            <p class="embalagem-preco"><span>R$ 64 <small>250 g</small></span></p>
+            <div class="embalagem-acoes"><button type="button" class="embalagem-virar">Ver ficha</button><button type="button" data-cafe="beija-flor">Adicionar</button></div>
+          </li>
+          <li class="embalagem">
+            <h3>Mokolate</h3>
+            <div class="embalagem-lado">
+              <div class="embalagem-frente"><p class="embalagem-notas">Chocolate ao leite, avelã, cacau</p><img class="embalagem-marca" src="assets/marca/logo.webp" alt="" width="300" height="90" loading="lazy"></div>
+              <div class="embalagem-verso"><p>Gabriel Lamounier</p><p>Fazenda Guariroba, Santo Antônio do Amparo, Campo das Vertentes (MG)</p><p>Catucaí Amarelo, 1.150 m, natural</p></div>
+            </div>
+            <p class="embalagem-preco"><span>R$ 49 <small>250 g</small></span></p>
+            <div class="embalagem-acoes"><button type="button" class="embalagem-virar">Ver ficha</button><button type="button" data-cafe="mokolate">Adicionar</button></div>
+          </li>
+          <li class="embalagem">
+            <h3>Stardust</h3>
+            <div class="embalagem-lado">
+              <div class="embalagem-frente"><p class="embalagem-notas">Pêssego, nectarina, damasco</p><img class="embalagem-marca" src="assets/marca/logo-negativo.webp" alt="" width="300" height="90" loading="lazy"></div>
+              <div class="embalagem-verso"><p>Fazenda Daterra, Patrocínio, Cerrado Mineiro</p><p>1.100 m, natural dried on tree</p></div>
+            </div>
+            <p class="embalagem-preco"><span>R$ 89 <small>250 g</small></span></p>
+            <div class="embalagem-acoes"><button type="button" class="embalagem-virar">Ver ficha</button><button type="button" data-cafe="stardust">Adicionar</button></div>
+          </li>
+          <li class="embalagem">
+            <h3>Vista do Brigadeiro</h3>
+            <div class="embalagem-lado">
+              <div class="embalagem-frente"><p class="embalagem-notas">Cumaru, melado de cana, maracujá doce</p><img class="embalagem-marca" src="assets/marca/logo.webp" alt="" width="300" height="90" loading="lazy"></div>
+              <div class="embalagem-verso"><p>Vavá Ferreira</p><p>Fazenda Vista do Brigadeiro, Pedra Bonita, Matas de Minas</p><p>Catucaí 785, 1.550 m, cereja descascado</p></div>
+            </div>
+            <p class="embalagem-preco"><span>R$ 75 <small>250 g</small></span></p>
+            <div class="embalagem-acoes"><button type="button" class="embalagem-virar">Ver ficha</button><button type="button" data-cafe="vista-do-brigadeiro">Adicionar</button></div>
+          </li>
+          <li class="embalagem">
+            <h3>Umbela</h3>
+            <div class="embalagem-lado">
+              <div class="embalagem-frente"><p class="embalagem-notas">Flor de café, pêssego, calda de pudim</p><img class="embalagem-marca" src="assets/marca/logo-negativo.webp" alt="" width="300" height="90" loading="lazy"></div>
+              <div class="embalagem-verso"><p>Alexandre Alexandrini</p><p>Sítio Umbela, Patrocínio, Cerrado Mineiro</p><p>Seriema, 1.100 m, natural</p></div>
+            </div>
+            <p class="embalagem-preco"><span>R$ 75 <small>250 g</small></span></p>
+            <div class="embalagem-acoes"><button type="button" class="embalagem-virar">Ver ficha</button><button type="button" data-cafe="umbela">Adicionar</button></div>
+          </li>
+          <li class="embalagem">
+            <h3>Maçã Verde</h3>
+            <div class="embalagem-lado">
+              <div class="embalagem-frente"><p class="embalagem-notas">Maçã verde, uva verde</p><img class="embalagem-marca" src="assets/marca/logo.webp" alt="" width="300" height="90" loading="lazy"></div>
+              <div class="embalagem-verso"><p>Tatiana Reis</p><p>Fazenda Lagoinha, Carmo da Cachoeira, Sul de Minas</p><p>Catucaí Amarelo, 1.100 m, fermentação anaeróbica</p></div>
+            </div>
+            <p class="embalagem-preco"><span>R$ 39 <small>100 g</small></span></p>
+            <div class="embalagem-acoes"><button type="button" class="embalagem-virar">Ver ficha</button><button type="button" data-cafe="maca-verde">Adicionar</button></div>
+          </li>
+          <li class="embalagem">
+            <h3>Bahia</h3>
+            <div class="embalagem-lado">
+              <div class="embalagem-frente"><p class="embalagem-notas">Carambola, abacaxi pérola, frutas amarelas</p><img class="embalagem-marca" src="assets/marca/logo-negativo.webp" alt="" width="300" height="90" loading="lazy"></div>
+              <div class="embalagem-verso"><p>Licanor da Silva</p><p>Barra do Choça, Planalto Baiano</p><p>Catucaí 2SL, 900 m, fermentação anaeróbica</p></div>
+            </div>
+            <p class="embalagem-preco"><span>R$ 75 <small>250 g</small></span></p>
+            <div class="embalagem-acoes"><button type="button" class="embalagem-virar">Ver ficha</button><button type="button" data-cafe="bahia">Adicionar</button></div>
+          </li>
+          <li class="embalagem">
+            <h3>Caramelo Puxa</h3>
+            <div class="embalagem-lado">
+              <div class="embalagem-frente"><p class="embalagem-notas">Caramelo puxa, garapa, doce de leite</p><img class="embalagem-marca" src="assets/marca/logo.webp" alt="" width="300" height="90" loading="lazy"></div>
+              <div class="embalagem-verso"><p>José Alexandre Lacerda</p><p>Sítio Forquilha do Rio, Pedra Menina, Caparaó</p><p>Catuaí Vermelho, 1.250 m, cereja descascado</p></div>
+            </div>
+            <p class="embalagem-preco"><span>R$ 75 <small>250 g</small></span></p>
+            <div class="embalagem-acoes"><button type="button" class="embalagem-virar">Ver ficha</button><button type="button" data-cafe="caramelo-puxa">Adicionar</button></div>
+          </li>
+        </ul>
+        <div class="prateleira-setas"><button type="button" data-prateleira="-1" aria-label="Cafés anteriores">Anterior</button><button type="button" data-prateleira="1" aria-label="Próximos cafés">Próximo</button></div>
+      </div>
+      <p class="torra-mais revela">
+        <span>Acompanhe a torra em <a href="https://www.instagram.com/cafetto.roastery/" target="_blank" rel="noopener">@cafetto.roastery</a></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ASSINATURAS -->
+  <section class="secao assinaturas" id="assinaturas">
+    <div class="mural-ramo" aria-hidden="true"><img class="mural folha" src="assets/mural/folha.svg" alt="" width="542" height="306" loading="lazy"><img class="mural folha" src="assets/mural/folha-2.svg" alt="" width="470" height="382" loading="lazy"><img class="mural folha" src="assets/mural/folha-fruta.svg" alt="" width="416" height="220" loading="lazy"></div>
+    <div class="mural-ramo mural-direita" aria-hidden="true"><img class="mural folha" src="assets/mural/folha.svg" alt="" width="542" height="306" loading="lazy"><img class="mural folha" src="assets/mural/folha-2.svg" alt="" width="470" height="382" loading="lazy"><img class="mural folha" src="assets/mural/folha-fruta.svg" alt="" width="416" height="220" loading="lazy"></div>
+    <div class="caixa">
+      <div class="assinaturas-topo revela">
+        <h2>A curadoria é por nossa conta. Você desfruta em casa.</h2>
+        <p>Clube de assinaturas: todo mês, cafés escolhidos a dedo entre os melhores produtores do Brasil, torrados poucos dias antes do envio.</p>
+      </div>
+    </div>
+    <div class="fita-clube revela"><ul aria-label="Benefícios do clube"><li><strong>+20</strong> cafés na carta</li><li><strong>100%</strong> arábica e torra fresca</li><li>Card de preparo com notas e receita</li><li>Frete grátis para todo o Brasil</li><li>Sem fidelidade: cancele quando quiser</li></ul></div>
+    <div class="caixa">
+      <ul class="planos">
+        <li class="plano revela">
+          <h3>Plano Descobridor</h3>
+          <p class="plano-preco">R$ 129<small>/mês</small></p>
+          <p class="plano-desc">A porta de entrada para os cafés especiais.</p>
+          <ul>
+            <li>2 cafés diferentes de 250 g (500 g)</li>
+            <li>Seleção nova a cada edição</li>
+            <li>7% de desconto no site</li>
+          </ul>
+          <button type="button" class="botao botao-linha" data-plano="descobridor">Assinar</button>
+        </li>
+        <li class="plano plano-destaque revela">
+          <p class="plano-selo">Plano mais completo</p>
+          <h3>Plano Especialista</h3>
+          <p class="plano-preco">R$ 249<small>/mês</small></p>
+          <p class="plano-desc">A experiência completa do clube, em dobro.</p>
+          <ul>
+            <li>4 cafés de 250 g (1 kg), de 2 a 3 cafés diferentes</li>
+            <li>Brinde exclusivo a cada envio</li>
+            <li>15% de desconto no site</li>
+          </ul>
+          <button type="button" class="botao botao-cta" data-plano="especialista">Assinar</button>
+        </li>
+        <li class="plano revela">
+          <h3>Plano “Kilão”: O de Sempre</h3>
+          <p class="plano-preco">R$ 135<small>/mês, 1 kg</small></p>
+          <p class="plano-desc">O mesmo café todo mês, sem precisar decidir de novo.</p>
+          <ul>
+            <li>Perfil Doce ou Frutado</li>
+            <li>1 kg (R$ 135) ou 2 kg (R$ 249)</li>
+            <li>7% (1 kg) ou 15% (2 kg) de desconto no site</li>
+          </ul>
+          <div class="plano-botoes">
+            <button type="button" class="botao botao-linha" data-plano="kilao-filtrados">Filtrados</button>
+            <button type="button" class="botao botao-linha" data-plano="kilao-espresso">Espresso</button>
+          </div>
+        </li>
+      </ul>
+      <ol class="passos" aria-label="Como funciona"><li class="revela"><figure class="polaroide"><img src="assets/local/caixa-cafe-balcao.webp" alt="Caixa da Cafetto e copo no balcão" width="640" height="640" loading="lazy"><figcaption>Escolha seu plano</figcaption></figure><p>O que combina com a sua rotina de consumo.</p></li><li class="revela"><figure class="polaroide"><img src="assets/local/torra-graos.webp" alt="Grãos girando no resfriador do torrador" width="640" height="640" loading="lazy"><figcaption>Nós fazemos a curadoria</figcaption></figure><p>Cafés de produtores brasileiros, com torra fresca e perfis diferentes a cada mês.</p></li><li class="revela"><figure class="polaroide"><img src="assets/local/sacolas.webp" alt="Sacola e caixa da Cafetto no balcão" width="640" height="640" loading="lazy"><figcaption>Você recebe em casa</figcaption></figure><p>Caixa com os cafés, card explicativo, receita e sugestão de preparo.</p></li><li class="revela"><figure class="polaroide"><img src="assets/local/latte-waffle.webp" alt="Latte e waffle numa mesa da Cafetto" width="640" height="640" loading="lazy"><figcaption>Desfrute e descubra</figcaption></figure><p>Prepare, compare e aproveite os descontos de assinante.</p></li></ol>
+    </div>
+  </section>
+
+  <!-- ESPAÇO: convite para lugar.html ("Conheça o lugar"), com a mesma transição do cardápio -->
+  <section class="secao espaco" id="espaco">
+    <img class="mural folha mural-espaco" src="assets/mural/ramo-baixo.svg" alt="" width="312" height="560" loading="lazy">
+    <div class="caixa espaco-grade">
+      <div>
+        <div class="espaco-topo revela">
+        <h2>Um salão gostoso para conversar, relaxar e trabalhar.</h2>
+      </div>
+        <ul class="infra">
+          <li class="revela">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="6" r="2.5"/><path d="M15 10v8h7l3 7M15 14h6M11 15a7 7 0 1 0 9 9"/></svg>
+            Entrada e assentos acessíveis para cadeira de rodas
+          </li>
+          <li class="revela">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="9" cy="12" rx="2.4" ry="3.2"/><ellipse cx="14.5" cy="8" rx="2.4" ry="3.2"/><ellipse cx="20.5" cy="8" rx="2.4" ry="3.2"/><ellipse cx="25" cy="13" rx="2.4" ry="3.2"/><path d="M10 23c0-4 3.5-8 7-8s7 4 7 8c0 3-3 3-7 2-4 1-7 1-7-2z"/></svg>
+            Área externa com mesas, pet friendly
+          </li>
+          <li class="revela">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="5" width="20" height="22" rx="4"/><path d="M13 22V10h4.5a3.5 3.5 0 0 1 0 7H13"/></svg>
+            Estacionamento gratuito, no local e na rua
+          </li>
+          <li class="revela">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12a17 17 0 0 1 24 0M8 16.5a11 11 0 0 1 16 0M12 21a5 5 0 0 1 8 0"/><circle cx="16" cy="25" r="1.6"/></svg>
+            Wi-Fi gratuito, bom para trabalhar no laptop
+          </li>
+          <li class="revela">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="7" r="3"/><path d="M10 27V17a6 6 0 0 1 12 0v10M16 18v9"/></svg>
+            Banheiro neutro
+          </li>
+          <li class="revela">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27S5 20.5 5 12.5A5.5 5.5 0 0 1 16 10a5.5 5.5 0 0 1 11 2.5C27 20.5 16 27 16 27z"/></svg>
+            Ambiente familiar e LGBTQ+
+          </li>
+        </ul>
+        <a class="botao botao-cta espaco-acao revela" href="lugar.html" data-latte>Conhecer o lugar</a>
+      </div>
+      <!-- polaroids com fotos reais do Instagram da Cafetto (assets/local) -->
+      <div class="mesa-pol" role="group" aria-label="Fotos do salão">
+          <figure class="pol p1 revela"><img src="assets/local/salao-mural.webp" alt="o salão" loading="lazy"><figcaption>o salão</figcaption></figure>
+          <figure class="pol p2 revela"><img src="assets/local/cliente-sanja.webp" alt="mural Sanja" loading="lazy"><figcaption>mural Sanja</figcaption></figure>
+          <figure class="pol p3 revela"><img src="assets/local/casal-mesa.webp" alt="café a dois" loading="lazy"><figcaption>café a dois</figcaption></figure>
+          <figure class="pol p4 revela"><img src="assets/local/familia-mesa.webp" alt="em família" loading="lazy"><figcaption>em família</figcaption></figure>
+          <figure class="pol p5 revela"><img src="assets/local/mezanino.webp" alt="o mezanino" loading="lazy"><figcaption>o mezanino</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITE -->
+  <section class="secao visite" id="visite">
+    <img class="mural folha mural-visite" src="assets/mural/folha-2.svg" alt="" width="470" height="382" loading="lazy">
+    <div class="caixa visite-grade">
+      <div class="visite-texto revela">
+        <p class="manuscrito">Sua pausa sem pressa</p>
+        <h2>Venha conhecer a Cafetto.</h2>
+        <p>Esperamos sua visita no Royal Park, em São José dos Campos.</p>
+        <div class="visite-botoes">
+          <a class="botao botao-cta" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Carlos%20Maria%20Auricchio%2C%2045%20-%20Royal%20Park%2C%20S%C3%A3o%20Jos%C3%A9%20dos%20Campos%20-%20SP" target="_blank" rel="noopener">Como chegar</a>
+          <a class="botao botao-linha" href="https://wa.me/5512996057161" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+        <dl class="ficha">
+          <div>
+            <dt>Endereço</dt>
+            <dd>R. Carlos Maria Auricchio, 45, Royal Park<br>São José dos Campos, SP</dd>
+          </div>
+          <div>
+            <dt>Horários</dt>
+            <dd>
+              <span class="hora"><span>Terça a sábado</span><span>08h às 20h</span></span>
+              <span class="hora"><span>Domingo</span><span>08h às 13h</span></span>
+              <span class="hora"><span>Segunda</span><span>Fechado</span></span>
+            </dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd><a href="https://wa.me/5512996057161" target="_blank" rel="noopener">(12) 99605-7161</a></dd>
+          </div>
+          <div>
+            <dt>Telefone</dt>
+            <dd><a href="tel:+5512991166414">(12) 99116-6414</a></dd>
+          </div>
+          <div>
+            <dt>Instagram</dt>
+            <dd><a href="https://www.instagram.com/cafetto.coffee/" target="_blank" rel="noopener">@cafetto.coffee</a><br><a href="https://www.instagram.com/cafetto.roastery/" target="_blank" rel="noopener">@cafetto.roastery</a></dd>
+          </div>
+          <div>
+            <dt>E-mail da torrefação</dt>
+            <dd><a href="mailto:administrador@cafettoroastery.com.br">administrador@<wbr>cafettoroastery.com.br</a></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="mesa-pol mesa-visite">
+          <figure class="pol p6 revela"><div class="pol-mapa"><iframe title="Mapa: Cafetto no Royal Park" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+Carlos+Maria+Auricchio,+45+-+Royal+Park,+S%C3%A3o+Jos%C3%A9+dos+Campos+-+SP&amp;output=embed"></iframe></div><figcaption>a gente fica aqui</figcaption></figure>
+          <figure class="pol p7 revela"><img src="assets/local/equipe-bandeja.webp" alt="te esperando" loading="lazy"><figcaption>te esperando</figcaption></figure>
+          <figure class="pol p8 revela"><img src="assets/local/fachada-noite.webp" alt="fim de tarde no Royal Park" loading="lazy"><figcaption>fim de tarde no Royal Park</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- RODAPÉ: onda de café no topo, convite (Como chegar / WhatsApp) e 4 colunas -->
+<footer class="rodape">
+  <svg class="rodape-onda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52 C 120 20 240 20 360 44 S 600 86 720 60 S 960 8 1080 30 S 1320 78 1440 46 L1440 90 L0 90 Z"/></svg>
+  <div class="rodape-corpo">
+    <!-- sem a faixa de convite aqui: a seção "Visite" logo acima já faz esse papel -->
+    <div class="caixa rodape-grade">
+      <div class="rodape-marca">
+        <img src="assets/marca/logo-negativo.webp" alt="Cafetto Company" width="607" height="209" loading="lazy">
+        <p class="manuscrito">Cuidado! Caminho sem volta!</p>
+        <div class="rodape-selos">
+          <img src="assets/marca/selo-gluten-free.webp" alt="Gluten Free" width="190" height="190" loading="lazy">
+          <img src="assets/marca/selo-milk-free.webp" alt="Milk Free" width="189" height="191" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <h2>Visite</h2>
+        <p>R. Carlos Maria Auricchio, 45, Royal Park<br>São José dos Campos, SP</p>
+        <ul class="rodape-horas">
+          <li><span>Terça a sábado</span><span>08h às 20h</span></li>
+          <li><span>Domingo</span><span>08h às 13h</span></li>
+          <li><span>Segunda</span><span>Fechado</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Fale com a gente</h2>
+        <ul class="rodape-lista">
+          <li><a href="https://wa.me/5512996057161" target="_blank" rel="noopener">WhatsApp (12) 99605-7161</a></li>
+          <li><a href="tel:+5512991166414">Telefone (12) 99116-6414</a></li>
+          <li><a href="https://www.instagram.com/cafetto.coffee/" target="_blank" rel="noopener">@cafetto.coffee</a></li>
+          <li><a href="https://www.instagram.com/cafetto.roastery/" target="_blank" rel="noopener">@cafetto.roastery</a></li>
+          <li><a href="mailto:administrador@cafettoroastery.com.br">administrador@cafettoroastery.com.br</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Navegue</h2>
+        <ul class="rodape-lista">
+          <li><a href="index.html#sobre">Sobre</a></li>
+          <li><a href="cardapio.html">Cardápio</a></li>
+          <li><a href="lugar.html">Conheça o lugar</a></li>
+          <li><a href="index.html#torrefacao">Torrefação</a></li>
+          <li><a href="index.html#assinaturas">Assinaturas</a></li>
+          <li><a href="index.html#visite">Visite</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="caixa rodape-fim">#1ª cafeteria sem glúten e sem leite de SJC<br>© 2026 Cafetto Company</p>
+  </div>
+</footer>
+
+<!-- LOJA DE DEMONSTRAÇÃO: sacola e montagem de assinatura (js/loja.js). Nada é enviado nem cobrado. -->
+<dialog class="sacola" id="sacola" aria-labelledby="sacola-titulo">
+  <div class="sacola-in">
+    <header class="sacola-topo">
+      <h2 id="sacola-titulo">Sua sacola</h2>
+      <button type="button" class="fechar" data-fechar aria-label="Fechar sacola">×</button>
+    </header>
+    <p class="demo-aviso">Loja em modo demonstração: nenhum pedido é enviado e nada é cobrado.</p>
+    <div class="sacola-corpo" id="sacola-corpo"></div>
+    <footer class="sacola-rodape" id="sacola-rodape"></footer>
+  </div>
+</dialog>
+
+<dialog class="painel" id="plano-dialogo" aria-labelledby="plano-titulo">
+  <form method="dialog" id="plano-form">
+    <header class="sacola-topo">
+      <div>
+        <h2 id="plano-titulo">Plano</h2>
+      </div>
+      <button type="button" class="fechar" data-fechar aria-label="Fechar">×</button>
+    </header>
+    <div class="plano-opcoes" id="plano-opcoes"></div>
+    <div class="painel-rodape">
+      <p class="painel-total"><span id="plano-total">R$ 0</span><small>/mês, receber a cada 30 dias, frete grátis</small></p>
+      <button type="submit" class="botao botao-cta">Adicionar à sacola</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/dados.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/site.js"></script>
+<script src="js/selos.js"></script>
+<script src="js/folhas.js"></script>
+<script src="js/loja.js"></script>
+<script src="js/gingerbread.js"></script>
+<script src="js/latte.js"></script>
+</body>
+</html>

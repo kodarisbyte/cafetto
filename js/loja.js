@@ -45,6 +45,7 @@
   function guarda() { try { sessionStorage.setItem(CHAVE, JSON.stringify(itens)); } catch (e) {} }
 
   function reais(v) { return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function el(id) { return document.getElementById(id); }
 
   var sacola = el('sacola'), corpo = el('sacola-corpo'), rodape = el('sacola-rodape');
@@ -73,7 +74,7 @@
       var qtd = i.tipo === 'cafe'
         ? '<div class="qtd" role="group" aria-label="Quantidade de ' + i.nome + '"><button type="button" data-menos="' + n + '" aria-label="Diminuir">−</button><span>' + i.qtd + '</span><button type="button" data-mais="' + n + '" aria-label="Aumentar">+</button></div>'
         : '<span class="item-mensal">por mês</span>';
-      return '<li class="item item-' + i.tipo + '"><div class="item-info"><strong>' + i.nome + '</strong><span>' + i.detalhe + '</span></div>' +
+      return '<li class="item item-' + i.tipo + '"><div class="item-info"><strong>' + i.nome + '</strong><span>' + esc(i.detalhe) + '</span>' + (i.recado ? '<span class="item-recado">“' + esc(i.recado) + '”</span>' : '') + '</div>' +
         '<div class="item-lado"><span class="item-preco">' + reais(i.preco * i.qtd) + '</span>' + qtd + '<button type="button" class="item-tirar" data-tirar="' + n + '">Remover</button></div></li>';
     }).join('') + '</ul>';
 
@@ -128,6 +129,12 @@
         '<span><strong>' + o.valor + (o.preco ? ' (' + reais(o.preco) + ')' : '') + '</strong>' + (o.nota ? '<small>' + o.nota + '</small>' : '') + '</span></label>';
     }).join('') + '</div></fieldset>';
   }
+  // o que a pessoa digita aqui vai para a sacola: sempre passar por esc() ao desenhar
+  var PRESENTE = '<fieldset class="opcao"><legend>Para quem é</legend>' +
+    '<label class="escolha"><input type="checkbox" name="presente" value="sim" aria-controls="presente-dados"><span><strong>É um presente</strong><small>quem recebe é outra pessoa</small></span></label>' +
+    '<div class="presente-dados" id="presente-dados" hidden>' +
+    '<label>Nome de quem vai receber<input type="text" name="para" maxlength="40" autocomplete="off"></label>' +
+    '<label>Recado (opcional)<textarea name="recado" maxlength="140" rows="2"></textarea></label></div></fieldset>';
   function precoPlano() {
     var p = PLANOS[planoAtual], t = formPlano.elements.tamanho;
     if (!t) return p.preco;
@@ -137,14 +144,22 @@
     planoAtual = id;
     var p = PLANOS[id];
     el('plano-titulo').textContent = p.nome;
-    el('plano-opcoes').innerHTML = '<p class="plano-resumo">' + p.resumo + '</p>' + p.opcoes.map(opcaoHtml).join('');
+    el('plano-opcoes').innerHTML = '<p class="plano-resumo">' + p.resumo + '</p>' + p.opcoes.map(opcaoHtml).join('') + PRESENTE;
     el('plano-total').textContent = reais(precoPlano());
     dialogoPlano.showModal();
   }
+  formPlano.addEventListener('change', function (e) {
+    if (e.target.name !== 'presente') return;
+    el('presente-dados').hidden = !e.target.checked;
+    formPlano.elements.para.required = e.target.checked; // campo escondido não pode travar o envio
+    if (e.target.checked) formPlano.elements.para.focus();
+  });
   formPlano.addEventListener('change', function () { el('plano-total').textContent = reais(precoPlano()); });
   formPlano.addEventListener('submit', function () {
     var p = PLANOS[planoAtual], partes = p.opcoes.map(function (g) { return formPlano.elements[g.campo].value; });
-    adiciona({ chave: planoAtual + '|' + partes.join('|'), tipo: 'plano', nome: p.nome, detalhe: partes.join(', '), preco: precoPlano(), qtd: 1 });
+    var presente = formPlano.elements.presente.checked, recado = presente ? formPlano.elements.recado.value.trim() : '';
+    if (presente) partes.push('presente para ' + formPlano.elements.para.value.trim());
+    adiciona({ chave: planoAtual + '|' + partes.join('|'), tipo: 'plano', nome: p.nome, detalhe: partes.join(', '), recado: recado, preco: precoPlano(), qtd: 1 });
   });
 
   /* ---------- cliques ---------- */

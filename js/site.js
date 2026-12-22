@@ -17,6 +17,12 @@
   window.addEventListener('scroll', rolou, { passive: true });
   rolou();
 
+  // frase de época: depois da data (inclusive), troca sozinha pelo texto de data-depois
+  document.querySelectorAll('[data-ate]').forEach(function (el) {
+    var p = el.getAttribute('data-ate').split('-');
+    if (new Date() >= new Date(+p[0], p[1] - 1, +p[2] + 1)) el.textContent = el.getAttribute('data-depois');
+  });
+
   // menu do celular
   var botao = document.getElementById('menu-botao'), menu = document.getElementById('menu');
   function fecha() { raiz.classList.remove('menu-aberto'); botao.setAttribute('aria-expanded', 'false'); botao.setAttribute('aria-label', 'Abrir menu'); }

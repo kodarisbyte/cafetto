@@ -8,6 +8,20 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F5F0E8">
 <link rel="icon" type="image/png" href="assets/marca/favicon.png">
+<!-- prévia do link (WhatsApp, Instagram etc.): o endereço precisa ser completo; trocar quando o site ganhar o domínio definitivo -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Cafetto Company">
+<meta property="og:title" content="Cafetto Company: cafeteria 100% sem glúten e sem leite">
+<meta property="og:description" content="Torrefação premiada e confeitaria inclusiva no Royal Park, em São José dos Campos.">
+<meta property="og:url" content="https://kodarisbyte.github.io/cafetto/">
+<meta property="og:image" content="https://kodarisbyte.github.io/cafetto/assets/marca/compartilhar-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Espresso e croissant ao lado da frase 100% sem glúten e sem leite">
+<meta name="twitter:card" content="summary_large_image">
+<!-- dados para o Google: endereço, horário e cardápio -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Cafetto Company","url":"https://kodarisbyte.github.io/cafetto/","image":"https://kodarisbyte.github.io/cafetto/assets/marca/compartilhar-home.jpg","description":"Cafeteria 100% sem glúten e sem leite animal, com torrefação própria, no Royal Park, em São José dos Campos.","telephone":"+55 12 99116-6414","address":{"@type":"PostalAddress","streetAddress":"R. Carlos Maria Auricchio, 45, Royal Park","addressLocality":"São José dos Campos","addressRegion":"SP","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"08:00","closes":"13:00"}],"hasMenu":"https://kodarisbyte.github.io/cafetto/cardapio.html","sameAs":["https://www.instagram.com/cafetto.coffee/","https://www.instagram.com/cafetto.roastery/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@400;600&family=Nunito:wght@700;800;900&display=swap">
@@ -43,7 +57,7 @@
     <canvas id="cena" role="img" aria-label="Xícara Cafetto Company com café e leite, cercada por grãos de café"></canvas>
     <div class="hero-texto">
       <!-- frase com marca-texto: entra palavra por palavra no fim da abertura e o pincel se pinta -->
-      <p class="hero-frase"><span class="l1">A 1ª cafeteria</span> <strong class="l2"><span><b>100%</b> sem glúten</span> <span>e sem leite</span><svg class="pincel" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 24 C 90 12, 200 30, 300 18 S 500 14, 594 22" pathLength="1"/></svg></strong> <span class="l3">de São José dos Campos</span></p>
+      <h1 class="hero-frase"><span class="l1">A 1ª cafeteria</span> <strong class="l2"><span><b>100%</b> sem glúten</span> <span>e sem leite</span><svg class="pincel" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 24 C 90 12, 200 30, 300 18 S 500 14, 594 22" pathLength="1"/></svg></strong> <span class="l3">de São José dos Campos</span></h1>
       <a class="hero-descer" href="#sobre" aria-label="Rolar para conhecer"><span></span></a>
     </div>
   </section>
@@ -60,7 +74,7 @@
         <p class="manuscrito">“POV: comida sem glúten e sem leite é sem graça… A Cafetto prova o contrário.”</p>
       </div>
       <!-- selos: adesivos sobrepostos que entram rolando na 1ª vez que aparecem (js/selos.js) -->
-      <div class="selos" aria-label="Selos de segurança alimentar">
+      <div class="selos" role="group" aria-label="Selos de segurança alimentar">
         <figure class="selo">
           <img src="assets/marca/selo-gluten-free.webp" alt="Selo Gluten Free" width="190" height="190" loading="lazy">
           <figcaption>100% sem glúten</figcaption>
@@ -122,7 +136,7 @@
   <section class="secao convite" id="cardapio">
     <div class="caixa convite-grade">
       <div class="convite-texto revela">
-        <p class="manuscrito">Especial de Natal: gingerbread da casa</p>
+        <p class="manuscrito" data-ate="2026-12-25" data-depois="Gingerbread da casa">Especial de Natal: gingerbread da casa</p>
         <h2>Acesse nosso cardápio</h2>
         <p>Cafés especiais, reforçados, confeitaria, bebidas e encomendas. Tudo sem glúten e sem leite animal.</p>
         <a class="botao botao-cta" href="cardapio.html" data-latte>Acessar o cardápio</a>
@@ -217,11 +231,26 @@
             <div class="embalagem-acoes"><button type="button" class="embalagem-virar">Ver ficha</button><button type="button" data-cafe="caramelo-puxa">Adicionar</button></div>
           </li>
         </ul>
-        <div class="prateleira-setas"><button type="button" data-prateleira="-1" aria-label="Cafés anteriores">Anterior</button><button type="button" data-prateleira="1" aria-label="Próximos cafés">Próximo</button></div>
+        <div class="prateleira-setas"><button type="button" data-prateleira="-1" aria-label="Anterior, cafés">Anterior</button><button type="button" data-prateleira="1" aria-label="Próximo, cafés">Próximo</button></div>
       </div>
       <p class="torra-mais revela">
         <span>Acompanhe a torra em <a href="https://www.instagram.com/cafetto.roastery/" target="_blank" rel="noopener">@cafetto.roastery</a></span>
       </p>
+    </div>
+  </section>
+
+  <!-- QUIZ: 3 perguntas preenchem a embalagem (js/quiz.js; cafés lidos da prateleira acima) -->
+  <section class="secao torra quiz" id="quiz" aria-labelledby="quiz-titulo">
+    <div class="caixa quiz-grade">
+      <div class="quiz-caixa" id="quiz-caixa" aria-hidden="true">
+        <h3>Seu café</h3>
+        <ul></ul>
+        <div class="quiz-pe"><img src="assets/marca/logo.webp" alt="" width="607" height="209" loading="lazy"><span></span></div>
+      </div>
+      <div>
+        <h2 class="torra-titulo" id="quiz-titulo">Qual café combina com você?</h2>
+        <div class="quiz-passo" id="quiz-passo"></div>
+      </div>
     </div>
   </section>
 
@@ -243,7 +272,7 @@
           <p class="plano-preco">R$ 129<small>/mês</small></p>
           <p class="plano-desc">A porta de entrada para os cafés especiais.</p>
           <ul>
-            <li>2 cafés diferentes de 250 g (500 g)</li>
+            <li>2 cafés diferentes de 250&nbsp;g (500&nbsp;g)</li>
             <li>Seleção nova a cada edição</li>
             <li>7% de desconto no site</li>
           </ul>
@@ -255,7 +284,7 @@
           <p class="plano-preco">R$ 249<small>/mês</small></p>
           <p class="plano-desc">A experiência completa do clube, em dobro.</p>
           <ul>
-            <li>4 cafés de 250 g (1 kg), de 2 a 3 cafés diferentes</li>
+            <li>4 cafés de 250&nbsp;g (1&nbsp;kg), de 2 a 3 cafés diferentes</li>
             <li>Brinde exclusivo a cada envio</li>
             <li>15% de desconto no site</li>
           </ul>
@@ -263,12 +292,12 @@
         </li>
         <li class="plano revela">
           <h3>Plano “Kilão”: O de Sempre</h3>
-          <p class="plano-preco">R$ 135<small>/mês, 1 kg</small></p>
+          <p class="plano-preco">R$ 135<small>/mês, 1&nbsp;kg</small></p>
           <p class="plano-desc">O mesmo café todo mês, sem precisar decidir de novo.</p>
           <ul>
             <li>Perfil Doce ou Frutado</li>
-            <li>1 kg (R$ 135) ou 2 kg (R$ 249)</li>
-            <li>7% (1 kg) ou 15% (2 kg) de desconto no site</li>
+            <li>1&nbsp;kg (R$ 135) ou 2&nbsp;kg (R$ 249)</li>
+            <li>7% (1&nbsp;kg) ou 15% (2&nbsp;kg) de desconto no site</li>
           </ul>
           <div class="plano-botoes">
             <button type="button" class="botao botao-linha" data-plano="kilao-filtrados">Filtrados</button>
@@ -318,11 +347,34 @@
       </div>
       <!-- polaroids com fotos reais do Instagram da Cafetto (assets/local) -->
       <div class="mesa-pol" role="group" aria-label="Fotos do salão">
-          <figure class="pol p1 revela"><img src="assets/local/salao-mural.webp" alt="o salão" loading="lazy"><figcaption>o salão</figcaption></figure>
-          <figure class="pol p2 revela"><img src="assets/local/cliente-sanja.webp" alt="mural Sanja" loading="lazy"><figcaption>mural Sanja</figcaption></figure>
-          <figure class="pol p3 revela"><img src="assets/local/casal-mesa.webp" alt="café a dois" loading="lazy"><figcaption>café a dois</figcaption></figure>
-          <figure class="pol p4 revela"><img src="assets/local/familia-mesa.webp" alt="em família" loading="lazy"><figcaption>em família</figcaption></figure>
-          <figure class="pol p5 revela"><img src="assets/local/mezanino.webp" alt="o mezanino" loading="lazy"><figcaption>o mezanino</figcaption></figure>
+          <figure class="pol p1 revela"><img src="assets/local/salao-mural.webp" alt="Mesa redonda com poltronas azuis, estante com plantas e o mural azul ao fundo" loading="lazy"><figcaption>o salão</figcaption></figure>
+          <figure class="pol p2 revela"><img src="assets/local/cliente-sanja.webp" alt="Cliente de óculos escuros tomando café diante do mural azul com a palavra Sanja" loading="lazy"><figcaption>mural Sanja</figcaption></figure>
+          <figure class="pol p3 revela"><img src="assets/local/casal-mesa.webp" alt="Duas pessoas sorrindo à mesa, com café e um doce" loading="lazy"><figcaption>café a dois</figcaption></figure>
+          <figure class="pol p4 revela"><img src="assets/local/familia-mesa.webp" alt="Mulher e menino à mesa, com waffle, torta e cafés" loading="lazy"><figcaption>em família</figcaption></figure>
+          <figure class="pol p5 revela"><img src="assets/local/mezanino.webp" alt="Mezanino com mesas acima do balcão, onde se lê Café especial" loading="lazy"><figcaption>o mezanino</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÚVIDAS: "Posso…?" com a resposta grande (js/posso.js) -->
+  <section class="secao posso" id="duvidas" aria-labelledby="posso-titulo">
+    <div class="caixa posso-grade">
+      <div>
+        <h2 id="posso-titulo">Posso…</h2>
+        <ul class="posso-lista" id="posso-lista">
+          <li><b>comer sendo celíaco?</b> <strong>Pode.</strong> <span>A casa inteira é 100% sem glúten e não entra comida de fora. É a nossa regra para manter zero risco de contaminação cruzada.</span></li>
+          <li><b>comer sem me preocupar com leite?</b> <strong>Pode.</strong> <span>Nada na casa leva leite animal, da bebida à confeitaria.</span></li>
+          <li><b>pedir sendo vegano?</b> <strong>Pode.</strong> <span>Mas nem tudo é vegano: alguns itens levam ovo, mel ou carne. No cardápio, os veganos têm selo.</span></li>
+          <li><b>levar comida de fora?</b> <strong>Não.</strong> <span>É isso que garante a segurança de quem é celíaco ou intolerante.</span></li>
+          <li><b>levar meu pet?</b> <strong>Pode.</strong> <span>A área externa tem mesas e é pet friendly.</span></li>
+          <li><b>ir de carro?</b> <strong>Pode.</strong> <span>O estacionamento é gratuito, no local e na rua.</span></li>
+          <li><b>trabalhar daí?</b> <strong>Pode.</strong> <span>O Wi-Fi é gratuito e o salão é bom para usar o laptop.</span></li>
+          <li><b>entrar de cadeira de rodas?</b> <strong>Pode.</strong> <span>A entrada e os assentos são acessíveis para cadeira de rodas.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="posso-resposta" id="posso-resposta" role="tabpanel" tabindex="0" hidden><p class="posso-grande"></p><p class="posso-porque"></p></div>
+        <p class="posso-outra">Outra dúvida? <a href="https://wa.me/5512996057161?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20antes%20de%20visitar%20a%20Cafetto%3A%20" target="_blank" rel="noopener">Pergunte no WhatsApp</a></p>
       </div>
     </div>
   </section>
@@ -350,6 +402,7 @@
               <span class="hora"><span>Terça a sábado</span><span>08h às 20h</span></span>
               <span class="hora"><span>Domingo</span><span>08h às 13h</span></span>
               <span class="hora"><span>Segunda</span><span>Fechado</span></span>
+              <span class="agora" data-horario hidden></span>
             </dd>
           </div>
           <div>
@@ -372,8 +425,8 @@
       </div>
       <div class="mesa-pol mesa-visite">
           <figure class="pol p6 revela"><div class="pol-mapa"><iframe title="Mapa: Cafetto no Royal Park" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+Carlos+Maria+Auricchio,+45+-+Royal+Park,+S%C3%A3o+Jos%C3%A9+dos+Campos+-+SP&amp;output=embed"></iframe></div><figcaption>a gente fica aqui</figcaption></figure>
-          <figure class="pol p7 revela"><img src="assets/local/equipe-bandeja.webp" alt="te esperando" loading="lazy"><figcaption>te esperando</figcaption></figure>
-          <figure class="pol p8 revela"><img src="assets/local/fachada-noite.webp" alt="fim de tarde no Royal Park" loading="lazy"><figcaption>fim de tarde no Royal Park</figcaption></figure>
+          <figure class="pol p7 revela"><img src="assets/local/equipe-bandeja.webp" alt="Atendente de avental verde, sorrindo, com uma bandeja de pratos e uma xícara grande" loading="lazy"><figcaption>te esperando</figcaption></figure>
+          <figure class="pol p8 revela"><img src="assets/local/fachada-noite.webp" alt="Letreiros azuis da Cafetto acesos contra o céu alaranjado" loading="lazy"><figcaption>fim de tarde no Royal Park</figcaption></figure>
       </div>
     </div>
   </section>
@@ -401,6 +454,7 @@
           <li><span>Domingo</span><span>08h às 13h</span></li>
           <li><span>Segunda</span><span>Fechado</span></li>
         </ul>
+        <p class="agora" data-horario hidden></p>
       </div>
       <div>
         <h2>Fale com a gente</h2>
@@ -461,10 +515,13 @@
 
 <script src="js/dados.js"></script>
 <script src="js/hero.js"></script>
+<script src="js/horario.js"></script>
 <script src="js/site.js"></script>
 <script src="js/selos.js"></script>
 <script src="js/folhas.js"></script>
 <script src="js/loja.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/posso.js"></script>
 <script src="js/gingerbread.js"></script>
 <script src="js/latte.js"></script>
 </body>

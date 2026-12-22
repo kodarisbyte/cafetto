@@ -8,6 +8,18 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F5F0E8">
 <link rel="icon" type="image/png" href="assets/marca/favicon.png">
+<!-- prévia do link (WhatsApp, Instagram etc.): o endereço precisa ser completo; trocar quando o site ganhar o domínio definitivo -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Cafetto Company">
+<meta property="og:title" content="Cardápio da Cafetto Company">
+<meta property="og:description" content="Cafés especiais, reforçados, confeitaria, bebidas e encomendas. Tudo sem glúten e sem leite animal.">
+<meta property="og:url" content="https://kodarisbyte.github.io/cafetto/cardapio.html">
+<meta property="og:image" content="https://kodarisbyte.github.io/cafetto/assets/marca/compartilhar-cardapio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Waffle, latte e bolo numa mesa da Cafetto">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@400;600&family=Nunito:wght@700;800;900&display=swap">
@@ -44,6 +56,24 @@
     <h1>Cardápio do salão</h1>
     <p class="menu-roda-sub">Tudo sem glúten e sem leite animal.</p>
   </div>
+  <!-- achar um item: busca, etiquetas e lista (js/cardapio-busca.js) -->
+  <div class="busca" id="busca" role="search">
+    <div class="busca-caixa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <label class="so-leitor" for="busca-campo">Procurar no cardápio</label>
+      <input type="search" id="busca-campo" placeholder="O que você procura?" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="busca-limpar" hidden>Limpar</button>
+    </div>
+    <div class="etiquetas" role="group" aria-label="Mostrar só">
+      <button type="button" aria-pressed="false" data-filtro="vegano">Vegano <span></span></button>
+      <button type="button" aria-pressed="false" data-filtro="ovo">Sem ovo <span></span></button>
+      <button type="button" aria-pressed="false" data-filtro="acucar">Sem açúcar <span></span></button>
+    </div>
+    <button type="button" class="busca-lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-lista" d="M4 6h2M10 6h10M4 12h2M10 12h10M4 18h2M10 18h10"/><path class="i-volta" d="M11 5l-7 7 7 7M4 12h16"/></svg><span>Ver tudo em lista</span></button>
+    <p class="busca-aviso" hidden>Mostra só o que o cardápio informa. Tem alergia? Confirme com a equipe antes de pedir.</p>
+    <p class="so-leitor" role="status"></p>
+  </div>
+  <div class="lista-papel" id="lista" hidden></div>
   <div class="roda-topo" id="roda-topo"></div>
   <div id="palco"></div>
 </main>
@@ -79,6 +109,7 @@
           <li><span>Domingo</span><span>08h às 13h</span></li>
           <li><span>Segunda</span><span>Fechado</span></li>
         </ul>
+        <p class="agora" data-horario hidden></p>
       </div>
       <div>
         <h2>Fale com a gente</h2>
@@ -115,6 +146,8 @@
 <script src="js/roda.js"></script>
 <script src="js/cardapio-fundo.js"></script>
 <script src="js/cardapio.js"></script>
+<script src="js/cardapio-busca.js"></script>
+<script src="js/horario.js"></script>
 <script src="js/site.js"></script>
 <script src="js/latte.js"></script>
 </body>

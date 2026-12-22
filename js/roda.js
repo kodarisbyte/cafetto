@@ -176,7 +176,7 @@
       lugar.querySelector('.roda-prox').disabled = i >= n - 1;
       if (n <= 12) ind.innerHTML = Array.from({ length: n }, function (_, k) { return '<i' + (k === i ? ' class="ativo"' : '') + '></i>'; }).join('');
       else ind.textContent = (i + 1) + ' / ' + n;
-      ind.classList.toggle('numeros', n > 12);
+      ind.classList.toggle('conta', n > 12);
     };
   };
 })();

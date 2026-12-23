@@ -1,0 +1,59 @@
+/* Cafetto Company · página "Avaliações" (avaliacoes.html). Alternativa 2, "Parede", escolhida em 22/12/2026
+   (prévia interna). Usa as variáveis e os componentes de css/site.css. */
+:root { --parede: #1c438c; --veu-78: rgba(20, 16, 12, .78); }
+html, body { overflow-x: clip; }
+
+/* ---------- comum ---------- */
+.pagina-vozes { background: var(--creme); }
+.pagina-vozes .menu a[aria-current]::after { transform: scaleX(1); }
+.pagina-vozes main { padding-top: var(--topo-h); }
+.pagina-vozes .rodape { margin-top: 0; }
+.av-topo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px 40px; padding-block: clamp(32px, 4.5vw, 60px) clamp(28px, 3vw, 40px); }
+.av-topo h1 { margin: 0; font-weight: 900; font-size: clamp(2.5rem, 5.4vw, 4.6rem); line-height: 1; letter-spacing: -.03em; }
+.av-nota { display: flex; align-items: center; gap: 24px; } .av-nota p { margin: 0; max-width: 20ch; line-height: 1.35; } .av-nota strong { display: block; font: 900 1.5rem/1.1 var(--f-titulo); color: var(--carvao); }
+.av-nota .botao { white-space: nowrap; }
+.av-aviso { grid-column: 1 / -1; margin: 0; font-size: .92rem; color: var(--tinta-suave); }
+.av-frase { margin: 0; } .av-frase blockquote, .av-grande blockquote { margin: 0; overflow-wrap: break-word; white-space: pre-line; }
+.av-nome { margin: 18px 0 0; font: 600 1.7rem/1 var(--f-mao); }
+.av-foto { position: relative; display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.av-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.av-grande { width: min(1100px, 100% - 32px); max-width: none; max-height: calc(100svh - 32px); padding: 0; border: 0; border-radius: var(--raio); overflow: auto; background: var(--papel); color: var(--tinta); }
+.av-grande[open] { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.av-grande::backdrop { background: var(--veu-78); }
+.av-grande-foto { background: var(--carvao); } .av-grande-foto img { display: block; width: 100%; height: min(76svh, 720px); object-fit: contain; }
+.av-grande-texto { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 44px); }
+.av-grande blockquote { font: 500 1.1rem/1.6 var(--f-texto); color: var(--tinta); } .av-grande .av-nome { color: var(--terracota-forte); }
+.av-grande-pe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 28px; }
+.av-grande-pe button, .par-filtros button { min-height: 46px; padding: 0 20px; border: 2px solid var(--carvao); border-radius: 999px; background: transparent; color: var(--carvao); font: 700 .95rem/1 var(--f-titulo); cursor: pointer; transition: background-color .2s, color .2s; }
+.av-grande-pe button:hover { background: var(--carvao); color: var(--creme); }
+.av-grande-pe button[hidden] { display: none; }
+
+.av-nome:first-child { margin-top: 0 !important; } .av-grande blockquote:empty { display: none; }
+.av-nome a { display: inline-block; padding-block: 4px; color: inherit; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+/* ---------- parede ---------- */
+.par { --cor-foco: var(--creme); position: relative; overflow: hidden; padding: clamp(32px, 4vw, 56px) 0 clamp(80px, 9vw, 130px); background: var(--parede); }
+.par-mural { position: absolute; right: -90px; top: 40px; width: 720px; filter: brightness(0) invert(1); opacity: .13; } .par-mural.dois { right: auto; left: -260px; top: auto; bottom: -60px; }
+.par .caixa { position: relative; }
+.par-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(28px, 3vw, 44px); }
+.par-filtros button { border-color: var(--branco-45); color: var(--creme); } .par-filtros button:hover { border-color: var(--creme); } .par-filtros [aria-pressed="true"] { border-color: var(--creme); background: var(--creme); color: var(--carvao); }
+.par-grade { columns: 3; column-gap: 28px; } .par-grade.poucas { columns: 2; max-width: 780px; }
+.par-papel { position: relative; break-inside: avoid; margin: 0 0 30px; padding: 12px; background: var(--papel); box-shadow: 0 22px 34px -18px var(--preto-50); transform: rotate(var(--gira)); transition: transform .3s; } .par-papel[hidden] { display: none; }
+.par-papel:hover, .par-papel:focus-within { transform: rotate(0); }
+.par-papel .av-frase { padding: 18px 10px 12px; } .par-papel blockquote { font: 500 1.05rem/1.55 var(--f-texto); color: var(--tinta); } .par-papel .av-nome { margin-top: 12px; font-size: 1.5rem; color: var(--terracota-forte); }
+.par .av-fotos { display: grid; gap: 8px; } .par .av-foto { aspect-ratio: 1; overflow: hidden; }
+.par .n1 .av-foto { aspect-ratio: 4 / 5; } .par .n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .par .n2 .av-foto { aspect-ratio: 3 / 4; }
+.par .n3, .par .n4 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .par .n3 .av-foto, .par .n4 .av-foto { grid-column: span 3; } .par .n4 .av-foto { grid-column: span 2; } .par .n3 .av-foto:first-child, .par .n4 .av-foto:first-child { grid-column: 1 / -1; aspect-ratio: 6 / 5; }
+.par .av-foto:focus-visible { outline: 3px solid var(--cobalto); outline-offset: -3px; }
+.bilhete { padding: 26px 22px 20px; background: var(--terracota-forte); } .bilhete .av-frase { padding: 0; } .bilhete blockquote { color: var(--branco); } .bilhete .av-nome { color: var(--branco); }
+.bilhete:nth-child(even) { background: var(--creme); } .bilhete:nth-child(even) blockquote { color: var(--tinta); } .bilhete:nth-child(even) .av-nome { color: var(--terracota-forte); }
+
+
+@media (max-width: 1020px) { .par-grade { columns: 2; } }
+@media (max-width: 819px) {
+  .av-topo { grid-template-columns: minmax(0, 1fr); } .av-nota { flex-wrap: wrap; gap: 14px 20px; }
+  .av-grande[open] { grid-template-columns: minmax(0, 1fr); } .av-grande-foto img { height: 52svh; } .av-grande-pe button { padding: 0 16px; }
+}
+@media (max-width: 599px) { .par-grade, .par-grade.poucas { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .par-papel, .av-grande-pe button, .par-filtros button { transition: none; } }
